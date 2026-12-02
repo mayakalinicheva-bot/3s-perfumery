@@ -2,7 +2,7 @@
    Named grid lines are measured from the local top-left of each scene. */
 .canvas {
   grid-column: 2;
-  width: min(94%, 1080px);
+  width: 100%;
   justify-self: start;
   container-type: inline-size;
   font: var(--type-option);
@@ -62,17 +62,17 @@
 .object { grid-area: y74 / x629 / y504 / x723; }
 .glyph { grid-area: y74 / x728 / y194 / x807; }
 .letter { grid-area: y278 / x734 / y393 / x807; }
-.mast { border-top: 3px solid; }
+
 .mast h2 {
   writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 4px;
-  text-transform: uppercase; font-size: clamp(26px, 4.7cqw, 54px);
+  text-transform: uppercase; font-size: clamp(26px, 4.7cqw, 78px);
   white-space: nowrap; line-height: .8; letter-spacing: -.055em; font-weight: 700;
 }
 .runner { text-transform: uppercase; font: var(--type-caption); font-weight: 600; line-height: 1; }
-.canvas article { font: var(--type-option); line-height: 1.25; }
+.canvas article { font: var(--type-option); font-size: clamp(11px, .93cqw, 15px); line-height: 1.35; }
 .canvas article h3, .canvas h4 { font: inherit; font-weight: 600; }
 .intro { align-self: start; z-index: 2; background: var(--paper); padding: 0 2px 4px 0; }
-.hero { --scale: 142%; --cx: -58%; --cy: -46%; }
+.hero img { inset: 0; width: 100%; height: 100%; transform: none; object-fit: contain; }
 .poster { --scale: 110%; }
 .eye { --scale: 420%; --cx: -70%; --cy: -26%; }
 .sliver { --scale: 850%; --cx: -26%; --cy: -35%; }
@@ -99,11 +99,8 @@
 .back { display: inline-block; color: inherit; margin-top: 1em; text-underline-offset: .2em; }
 .back:hover { opacity: .7; }
 
-@media(max-width: 900px) {
-  .canvas { grid-column: 1 / -1; justify-self: center; width: calc(100% - 32px); }
-}
-@media(max-width: 650px) {
-  .canvas { padding: 32px 0; }
+@container (max-width: 740px) {
+  .opening { margin-top: 32px; }
   .opening, .montage, .closing { aspect-ratio: auto; gap: 8px; }
   .opening { grid-template-columns: 2fr 3fr; grid-template-rows: auto auto auto; grid-template-areas: "mast mast" "poster hero" "intro intro"; }
   .mast { grid-area: mast; }

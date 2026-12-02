@@ -1,3 +1,3 @@
 export default function CatalogPortrait() {
-  return <img className="portrait" src="/images/portrait-collar.webp" alt="" fetchPriority="high" width="1025" height="1535" />;
+  return <img className="portrait" src="/studies/sin.webp" alt="" fetchPriority="high" width="1440" height="1920" />;
 }

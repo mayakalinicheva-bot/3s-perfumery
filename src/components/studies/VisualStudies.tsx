@@ -14,8 +14,8 @@ export default function VisualStudies() {
     <div className={s.opening}>
       <div className={s.mast}><h2 id="studies-title">Visual Studies</h2></div>
       <p className={s.runner}>Suffocation. One more object to consume.</p>
-      <Plate work="sin" frame={s.hero} detail="Inverted face in magenta with a cyan imprint" />
-      <Plate work="noise" frame={s.poster} detail="Cyan letterforms and fragments of a face" />
+      <Plate work="sin" frame={s.poster} detail="Inverted face in magenta with a cyan imprint" />
+      <Plate work="noise" frame={s.hero} detail="Cyan letterforms and fragments of a face" />
       <Plate work="mouth" frame={s.sliver} detail="Mint lips at the edge of a steel retractor" />
       <Plate work="noise" frame={s.eye} detail="An eye from the cyan collage" />
       <article className={s.intro}><h3>01 / {chapters.sin.title}</h3>
