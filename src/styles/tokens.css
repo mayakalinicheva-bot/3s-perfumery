@@ -14,7 +14,7 @@
   --type-study-caption: 700 clamp(15px, 2.15cqw, 34px)/.86 var(--font-ui);
   --type-heading: 600 clamp(48px, 5vw, 72px)/1 var(--font-logo);
   --page-inset: clamp(16px, 1.67vw, 32px);
-  --sidebar-width: clamp(200px, 15vw, 240px);
+  --menu-width: 134px;
   --catalog-columns: 4;
   --transition-fast: 160ms ease;
 }

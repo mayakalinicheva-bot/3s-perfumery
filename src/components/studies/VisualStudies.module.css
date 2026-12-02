@@ -1,9 +1,7 @@
 /* Desktop geometry follows the 807-unit white sheet inside the 1080px reference.
    Named grid lines are measured from the local top-left of each scene. */
 .canvas {
-  grid-column: 2;
   width: 100%;
-  justify-self: start;
   container-type: inline-size;
   font: var(--type-option);
   color: var(--color-text);
@@ -28,9 +26,9 @@
 }
 .mast { grid-area: y67 / x28 / y369 / x404; }
 .runner { grid-area: y73 / x69 / y121 / x404; }
-.hero { grid-area: y48 / x404 / y622 / x807; }
-.poster { grid-area: y126 / x165 / y425 / x404; }
-.sliver { grid-area: y369 / x0 / y590 / x105; }
+.hero { grid-area: y0 / x366 / y622 / x807; }
+.poster { grid-area: y126 / x165 / y425 / x366; }
+.sliver { grid-area: y369 / x0 / y425 / x165; align-self: end; aspect-ratio: 1.88; }
 .eye { grid-area: y425 / x195 / y622 / x366; }
 .intro { grid-area: y150 / x105 / y590 / x195; }
 .montage {
@@ -63,6 +61,8 @@
 .glyph { grid-area: y74 / x728 / y194 / x807; }
 .letter { grid-area: y278 / x734 / y393 / x807; }
 
+.mast { margin-left: max(0px, calc(var(--menu-width) + 8px - 3.47cqw)); }
+.runner { margin-left: max(0px, calc(var(--menu-width) + 6cqw - 8.55cqw)); }
 .mast h2 {
   writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 4px;
   text-transform: uppercase; font-size: clamp(26px, 4.7cqw, 78px);
@@ -75,7 +75,7 @@
 .hero img { inset: 0; width: 100%; height: 100%; transform: none; object-fit: contain; }
 .poster { --scale: 110%; }
 .eye { --scale: 420%; --cx: -70%; --cy: -26%; }
-.sliver { --scale: 850%; --cx: -26%; --cy: -35%; }
+.sliver { --scale: 165%; --cx: -30.3%; --cy: -34.3%; }
 .lips { --scale: 175%; --cx: -30%; --cy: -38.5%; }
 .inset { --scale: 465%; --cx: -82%; --cy: -56.1%; }
 .lines { --scale: 160%; --cx: -36%; --cy: -35%; }
@@ -103,7 +103,7 @@
   .opening { margin-top: 32px; }
   .opening, .montage, .closing { aspect-ratio: auto; gap: 8px; }
   .opening { grid-template-columns: 2fr 3fr; grid-template-rows: auto auto auto; grid-template-areas: "mast mast" "poster hero" "intro intro"; }
-  .mast { grid-area: mast; }
+  .mast { grid-area: mast; margin-left: 0; }
   .mast h2 { writing-mode: horizontal-tb; transform: none; font-size: 10cqw; }
   .runner, .sliver, .eye { display: none; }
   .hero { grid-area: hero; aspect-ratio: 403/574; }
@@ -118,4 +118,25 @@
   .last { grid-area: plate; aspect-ratio: 507/574; }
   .noise { grid-area: noise; }.object { grid-area: object; }
   .glyph, .letter { display: none; }
+}
+
+.specimen { grid-area: y30 / x403 / y112 / x477; align-self: end; aspect-ratio: 1.5; --scale: 300%; --cx: -12%; --cy: -14%; }
+.repeatNote, .memoryNote { align-self: start; font: var(--type-caption); max-width: 22ch; }
+.repeatNote { grid-area: y290 / x32 / y332 / x192; text-align: right; justify-self: end; }
+.memoryNote { grid-area: y290 / x623 / y332 / x794; }
+@container (max-width: 740px) {
+  .specimen { display: none; }
+  .repeatNote { grid-area: 6 / 1 / 7 / 4; }
+  .memoryNote { grid-area: 6 / 4 / 7 / 7; }
+}
+
+@container (min-width: 741px) {
+  /* Only the opening text cluster clears the floating navigation. */
+  .intro { margin-left: max(0px, calc(var(--menu-width) + 5cqw - 13cqw)); width: 10.5cqw; }
+  .runner { padding-left: 1.2cqw; }
+  .colour { width: 8cqw; justify-self: end; }
+  .bait, .colour { position: relative; }
+}
+@container (min-width: 741px) and (max-width: 1570px) {
+  .colour { grid-area: y30 / x309 / y112 / x403; text-align: left; justify-self: start; }
 }

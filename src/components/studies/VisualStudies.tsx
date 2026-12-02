@@ -29,6 +29,9 @@ export default function VisualStudies() {
       <Plate work="mouth" frame={s.cold} detail="Second mouth study in blue" />
       <Plate work="noise" frame={s.eyes} detail="Paired eyes from the photographic fragment" />
       <Plate work="sin" frame={s.lid} detail="Detail of the magenta eyelid" />
+      <Plate work="noise" frame={s.specimen} detail="Detail of the repeated mouth behind two cyan bars" />
+      <p className={s.repeatNote}>02.1 / The pleasure fades. The gesture of reaching for more persists.</p>
+      <p className={s.memoryNote}>04.1 / A saved image records the encounter. Its meaning takes longer to form.</p>
       <h3 className={s.bait}>The colour<br/>is the bait.</h3>
       <article className={s.colour}><h4>02 / {chapters.colour.title}</h4><p>{chapters.colour.body}</p></article>
       <h3 className={s.open}>An open system.<br/>No filter.</h3>
