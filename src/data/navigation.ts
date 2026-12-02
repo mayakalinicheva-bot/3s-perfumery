@@ -10,7 +10,7 @@ export const navigation: Section[] = [
     { title: 'The Third Sin' }, { title: 'The Consumption Cycle' }, { title: 'Suffocation' },
   ] },
   { id: 'excess', title: 'The Excess', action: 'navigation', items: [
-    { title: 'Visual Studies' }, { title: 'Consumption Archive' }, { title: 'Experiments' },
+    { title: 'Visual Studies', href: '#visual-studies' }, { title: 'Consumption Archive' }, { title: 'Experiments' },
   ] },
   { id: 'scents', title: 'The Scents', action: 'filter', items: [
     { title: 'All Fragrances', filter: 'all' },

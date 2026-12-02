@@ -18,10 +18,11 @@ button:focus-visible, select:focus-visible { outline: 1px solid currentColor; ou
 .reveal[data-open="true"] { grid-template-rows: 1fr; }
 .reveal > div { overflow: hidden; }
 .options { padding: 0 0 17px; display: grid; }
-.options button { font: var(--type-option); min-height: 19px; color: var(--color-secondary); }
+.options a { display: flex; align-items: center; text-decoration: none; }
+.options a, .options button { font: var(--type-option); min-height: 19px; color: var(--color-secondary); }
 .options button[aria-pressed="true"] { font-weight: 500; color: var(--color-text); }
 .options button:disabled { cursor: default; opacity: 1; }
-.options button:enabled:hover { opacity: .7; }
+.options a:hover, .options button:enabled:hover { opacity: .7; }
 .catalog { position: relative; isolation: isolate; overflow: hidden; min-height: max(100svh, min(97.4vw, 1128px)); }
 .portrait { position: absolute; width: min(119%, max(860px, 121svh)); height: auto; top: 0; left: 50%; transform: translate(-47.5%, -8%); pointer-events: none; }
 .products { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr)); grid-auto-rows: clamp(130px, 15vw, 210px); width: 84%; margin-left: -2.6%; padding-top: 92px; list-style: none; }
@@ -34,3 +35,5 @@ button:focus-visible, select:focus-visible { outline: 1px solid currentColor; ou
   .products { width: 100%; margin-left: 0; padding-top: 70px; grid-auto-rows: clamp(82px, 18vw, 130px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
+
+.page:has(#visual-studies:target) .options a[href="#visual-studies"] { font-weight: 500; color: var(--color-text); }
