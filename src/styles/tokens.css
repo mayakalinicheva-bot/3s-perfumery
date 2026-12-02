@@ -11,6 +11,7 @@
   --type-control: 400 12px/1.4 var(--font-ui);
   --type-option: 400 11px/1.4 var(--font-ui);
   --type-caption: 400 10px/1.4 var(--font-ui);
+  --type-study-caption: 700 clamp(15px, 2.15cqw, 24px)/.86 var(--font-ui);
   --type-heading: 600 clamp(48px, 5vw, 72px)/1 var(--font-logo);
   --sidebar-width: 25.9%;
   --catalog-columns: 4;

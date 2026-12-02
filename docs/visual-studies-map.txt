@@ -1,0 +1,4 @@
+Coordinates in the white sheet (subtract 137 from JPEG x). Units: source pixels.
+Opening y 0–622: rule and vertical title 28,67 to 404,369; runner 68,73 to 404,99. Text x105..195 starts y150. Artwork right x404..807 y48..622. Medium x165..404 y126..425 behind text. Lower eye x195..366 y425..622. Left lips x0..105 y369..590.
+Montage y702–1187: six photographs at (120,727,181,118), (496,727,195,145), (199,814,205,272), (404,844,180,213), (120,1057,189,130), (477,1034,215,80) plus (403,1110,216,77). Top photos and eye strip above portraits. Captions occupy left x32..120, x91..199, right x585..807 and x690..807. Lead titles extend above top photos.
+Closing y1295–1869: x0..507 large photographic detail. Narrow text columns x517..623 and 629..725 start y1368. Detail rail x731..807. White tail 51.

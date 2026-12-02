@@ -1,71 +1,51 @@
 import { chapters } from '../../data/studies.en';
 import s from './VisualStudies.module.css';
 
-const artwork = {
-  noise: 'Information Noise — cyan lettering, fine multicolour lines and fragmented faces',
-  mouth: 'Consumption Without Consent — two studies of a retracted mouth on fuchsia',
-  sin: 'The Third Sin — inverted magenta portrait with cyan type',
-};
+const works = { sin: 'The Third Sin', noise: 'Information Noise', mouth: 'Consumption Without Consent' };
 
-function Plate({ work, className, detail = false }: {
-  work: keyof typeof artwork; className: string; detail?: boolean;
-}) {
-  return <a className={s.plate + ' ' + className} href={'/studies/' + work + '.png'}
-    aria-label={'Open original artwork: ' + artwork[work]}>
-    <img loading="lazy" decoding="async" src={'/studies/' + work + '.webp'}
-      width={1440} height={1920} alt={(detail ? 'Detail of ' : '') + artwork[work]} />
+function Plate({ work, frame, detail }: { work: keyof typeof works; frame: string; detail: string }) {
+  return <a className={s.plate + ' ' + frame} href={'/studies/' + work + '.png'} aria-label={'Open ' + works[work] + ' — ' + detail}>
+    <img loading="lazy" decoding="async" src={'/studies/' + work + '.webp'} width="1440" height="1920" alt={detail} />
   </a>;
 }
 
-function Reading({ index }: { index: number }) {
-  const chapter = chapters[index];
-  return <details className={s.reading}>
-    <summary><span>0{index + 1}</span>{chapter.title}</summary>
-    <div className={s.essay}>
-      <p><strong>{chapter.deck.toUpperCase()}</strong></p>
-      {chapter.paragraphs.map(p => <p key={p}>{p}</p>)}
-    </div>
-  </details>;
-}
-
 export default function VisualStudies() {
-  return <section id="visual-studies" className={s.canvas} aria-labelledby="studies-title">
+  return <section id="visual-studies" aria-labelledby="studies-title" className={s.canvas}>
     <div className={s.opening}>
-      <div className={s.mast}><h2 id="studies-title">Visual Studies</h2>
-        <p>{chapters[0].deck}</p></div>
-      <div className={s.intro}><p>{chapters[0].paragraphs[0]}</p><p>{chapters[0].paragraphs[1]}</p>
-        <p>{chapters[0].paragraphs[2]}</p></div>
-      <Plate work="noise" className={s.smallPoster} />
-      <Plate work="mouth" className={s.strip} detail />
-      <Plate work="noise" className={s.eye} detail />
-      <Plate work="sin" className={s.dominant} />
+      <div className={s.mast}><h2 id="studies-title">Visual Studies</h2></div>
+      <p className={s.runner}>Suffocation. One more object to consume.</p>
+      <Plate work="sin" frame={s.hero} detail="Inverted face in magenta with a cyan imprint" />
+      <Plate work="noise" frame={s.poster} detail="Cyan letterforms and fragments of a face" />
+      <Plate work="mouth" frame={s.sliver} detail="Mint lips at the edge of a steel retractor" />
+      <Plate work="noise" frame={s.eye} detail="An eye from the cyan collage" />
+      <article className={s.intro}><h3>01 / {chapters.sin.title}</h3>
+        <p><strong>{chapters.sin.thesis}</strong></p><p>{chapters.sin.body}</p></article>
     </div>
-    <Reading index={0} />
     <div className={s.montage}>
-      <div className={s.bait}><h3>The colour<br/>is the bait.</h3><p>{chapters[1].paragraphs[5]}</p></div>
-      <Plate work="mouth" className={s.lips} detail />
-      <div className={s.system}><h3>An open system.<br/>No filter.</h3><p>{chapters[2].paragraphs[1]}</p></div>
-      <Plate work="noise" className={s.lines} detail />
-      <Plate work="sin" className={s.face} detail />
-      <div className={s.consent}><h3>Consumption<br/>without consent.</h3><p>{chapters[2].paragraphs[3]}</p></div>
-      <Plate work="mouth" className={s.cold} detail />
-      <Plate work="sin" className={s.teeth} detail />
-      <div className={s.input}><h3>More input.<br/>Less retention.</h3></div>
+      <Plate work="mouth" frame={s.lips} detail="Colour study of the upper lip" />
+      <Plate work="sin" frame={s.inset} detail="Monochrome dental inset" />
+      <Plate work="noise" frame={s.lines} detail="Multicolour paths through the cyan numeral" />
+      <Plate work="sin" frame={s.face} detail="An inverted eye beneath transparent marks" />
+      <Plate work="mouth" frame={s.cold} detail="Second mouth study in blue" />
+      <Plate work="noise" frame={s.eyes} detail="Paired eyes from the photographic fragment" />
+      <Plate work="sin" frame={s.lid} detail="Detail of the magenta eyelid" />
+      <h3 className={s.bait}>The colour<br/>is the bait.</h3>
+      <article className={s.colour}><h4>02 / {chapters.colour.title}</h4><p>{chapters.colour.body}</p></article>
+      <h3 className={s.open}>An open system.<br/>No filter.</h3>
+      <article className={s.mouthText}><h4>03 / {chapters.mouth.title}</h4><p>{chapters.mouth.body}</p></article>
+      <p className={s.desire}>Desire is<br/>automatic.</p>
+      <p className={s.consent}>Consumption<br/>without consent.</p>
+      <p className={s.enough}>How much<br/>is enough?</p>
+      <p className={s.enters}>Everything enters.</p>
+      <p className={s.retention}>More input.<br/>Less retention.</p>
     </div>
-    <div className={s.midReadings}><Reading index={1}/><Reading index={2}/></div>
     <div className={s.closing}>
-      <Plate work="mouth" className={s.lastPoster}/>
-      <div className={s.columns}>
-        <div><h3>Everything enters.<br/>Nothing stays.</h3><p>{chapters[3].paragraphs[3]}</p>
-        <p>{chapters[3].paragraphs[8]}</p><p>{chapters[3].paragraphs[10]}</p>
-        <p>{chapters[3].paragraphs[11]}</p><p>{chapters[3].paragraphs[12]}</p></div>
-        <div><p>{chapters[4].paragraphs[0]}</p><p>{chapters[4].paragraphs[2]}</p>
-        <Plate work="noise" className={s.mini} detail /><p>{chapters[4].paragraphs[4]}</p>
-        <p>{chapters[4].paragraphs[8]}</p><p>{chapters[4].paragraphs[10]}</p></div>
-      </div>
-    </div>
-    <div className={s.end}><Reading index={3}/><Reading index={4}/>
-      <a className={s.catalogLink} href="#objects-of-desire">View fragrances →</a>
+      <Plate work="mouth" frame={s.last} detail="Double exposure of the mouth held open by chrome" />
+      <article className={s.noise}><h3>04 / {chapters.noise.title}</h3><p>{chapters.noise.body}</p></article>
+      <article className={s.object}><h3>05 / {chapters.objects.title}</h3><p>{chapters.objects.thesis}</p><p>{chapters.objects.body}</p>
+        <a className={s.back} href="#objects-of-desire">View fragrances →</a></article>
+      <Plate work="noise" frame={s.glyph} detail="Coloured coil from the white composition" />
+      <Plate work="noise" frame={s.letter} detail="Lower curve of the cyan letter S" />
     </div>
   </section>;
 }
