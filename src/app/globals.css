@@ -20,7 +20,8 @@ button:focus-visible, select:focus-visible { outline: 1px solid currentColor; ou
 .options { padding: 0 0 17px; display: grid; }
 .options button { font: var(--type-option); min-height: 19px; color: var(--color-secondary); }
 .options button[aria-pressed="true"] { font-weight: 500; color: var(--color-text); }
-.options button:hover { opacity: .7; }
+.options button:disabled { cursor: default; opacity: 1; }
+.options button:enabled:hover { opacity: .7; }
 .catalog { position: relative; isolation: isolate; overflow: hidden; min-height: max(100svh, min(97.4vw, 1128px)); }
 .portrait { position: absolute; width: min(119%, max(860px, 121svh)); height: auto; top: 0; right: max(0px, calc((100% - 121svh) / 2)); transform: translateY(-8%); pointer-events: none; }
 .sort { position: absolute; z-index: 2; top: 49px; right: 17.6%; width: min(160px, 85%); }

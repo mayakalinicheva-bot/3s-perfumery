@@ -5,18 +5,19 @@ import FilterSidebar from '../components/FilterSidebar';
 import SortDropdown from '../components/SortDropdown';
 import CatalogPortrait from '../components/CatalogPortrait';
 import ProductGrid from '../components/ProductGrid';
-import { prices, selectProducts, type Category, type Order } from '../data/products';
+import { selectProducts, type Order } from '../data/products';
+
+import type { ScentFilter } from '../data/navigation';
 
 export default function Home() {
-  const [category, setCategory] = useState<Category>('All');
-  const [price, setPrice] = useState(0);
+  const [filter, setFilter] = useState<ScentFilter>('all');
   const [order, setOrder] = useState<Order | ''>('');
   return <main className="page">
-    <FilterSidebar category={category} price={price} onCategory={setCategory} onPrice={setPrice} />
+    <FilterSidebar selected={filter} onSelect={setFilter} />
     <section className="catalog" aria-label="3S catalogue">
       <CatalogPortrait />
       <SortDropdown value={order} onChange={setOrder} />
-      <ProductGrid products={selectProducts(category, prices[price], order || 'Featured')} />
+      <ProductGrid products={selectProducts(filter, order || 'Featured')} />
     </section>
   </main>;
 }
