@@ -29,7 +29,7 @@ export const doctrine = [
     "paragraphs": [
       "The mouth is a boundary between the outside world and the body. The metal retractor holds that boundary open.",
       "For 3S, this image gives form to a loss of control over what enters. Appetite, habit and passivity occupy the same gesture. Pleasure and discomfort coexist.",
-      "The cream-covered body, the face pressed into a cake and the wet, reflective surface extend the metaphor. Excess becomes something the body carries.",
+      "The face pressed into a cake extends the metaphor. Excess becomes something the body carries.",
       "Where does reception end, and absorption begin?"
     ]
   },

@@ -1,4 +1,4 @@
-import { Archive, Doctrine } from './Expansion';
+import { Continuation } from './Expansion';
 import { chapters } from '../../data/studies.en';
 import s from './VisualStudies.module.css';
 
@@ -51,6 +51,6 @@ export default function VisualStudies() {
       <Plate work="noise" frame={s.glyph} detail="Coloured coil from the white composition" />
       <Plate work="noise" frame={s.letter} detail="Lower curve of the cyan letter S" />
     </div>
-    <Archive />
-  </section><Doctrine /></>;
+    <Continuation />
+  </section></>;
 }

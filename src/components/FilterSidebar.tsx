@@ -8,12 +8,12 @@ type Props = { selected: ScentFilter; onSelect: (filter: ScentFilter) => void };
 
 export default function FilterSidebar({ selected, onSelect }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState('objects-of-desire');
+  const [active, setActive] = useState('doctrine-third-sin');
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>('.catalog, #visual-studies, [id^="doctrine-"]'));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('.catalog, #visual-studies, #consumption-archive, #experiments, #manifesto, [id^="doctrine-"]'));
     function update() {
       const current = targets.filter(node => node.getBoundingClientRect().top <= innerHeight * .35).pop();
-      setActive(current?.id ?? 'objects-of-desire');
+      setActive(current?.id ?? 'doctrine-third-sin');
     }
     update();
     window.addEventListener('scroll', update, { passive: true });

@@ -10,7 +10,7 @@ export const navigation: Section[] = [
     { title: 'The Third Sin', href: '#doctrine-third-sin' }, { title: 'The Consumption Cycle', href: '#doctrine-consumption-cycle' }, { title: 'Suffocation', href: '#doctrine-suffocation' },
   ] },
   { id: 'excess', title: 'The Excess', action: 'navigation', items: [
-    { title: 'Visual Studies', href: '#visual-studies' }, { title: 'Consumption Archive' }, { title: 'Experiments' },
+    { title: 'Visual Studies', href: '#visual-studies' }, { title: 'Consumption Archive', href: '#consumption-archive' }, { title: 'Experiments', href: '#experiments' },
   ] },
   { id: 'scents', title: 'The Scents', action: 'filter', items: [
     { title: 'All Fragrances', filter: 'all' },
@@ -19,6 +19,6 @@ export const navigation: Section[] = [
     { title: 'Edition 03', filter: 'edition-03' },
   ] },
   { id: 'house', title: 'The House', action: 'navigation', items: [
-    { title: 'The Manifesto' }, { title: 'Contact' }, { title: 'Shipping & Returns' },
+    { title: 'The Manifesto', href: '#manifesto' }, { title: 'Contact' }, { title: 'Shipping & Returns' },
   ] },
 ];
