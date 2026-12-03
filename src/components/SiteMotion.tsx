@@ -28,7 +28,7 @@ export default function SiteMotion() {
         const target = event.target instanceof Element ? event.target : null;
         if (!target || target.closest('.tilt')) { resetTilt(); return; }
         const catalog = target.closest('.catalog');
-        const image = (target.closest('img, svg:has(image)') || (catalog && !target.closest('a,button') ? catalog.querySelector('.portrait') : null)) as HTMLElement | SVGElement | null;
+        const image = (target.closest('[data-plate-surface]') || target.closest('img, svg:has(image)') || target.closest('a')?.querySelector('img') || (catalog && !target.closest('a,button') ? catalog.querySelector('.portrait') : null)) as HTMLElement | SVGElement | null;
         if (!image) { resetTilt(); return; }
         const pair = image.closest('[data-tilt-pair]');
         const frame = pair || (image.classList.contains('portrait') ? catalog : image.closest('a, figure')) || image;
@@ -41,7 +41,7 @@ export default function SiteMotion() {
         const y = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1));
         cancelAnimationFrame(tiltFrame);
         tiltFrame = requestAnimationFrame(() => {
-          const rotation = `${-y} ${x} 0 ${Math.hypot(x, y) * 4}deg`;
+          const rotation = `${-y} ${x} 0 ${Math.hypot(x, y) * 15}deg`;
           image.style.setProperty('rotate', rotation);
           companions.forEach(node => node.style.setProperty('rotate', rotation));
         });
@@ -52,57 +52,58 @@ export default function SiteMotion() {
       const seen = new WeakSet<Element>();
       const visible = new Set<Element>();
       const marked = new Set<HTMLElement>();
-      let direction = 1;
-      let previousY = window.scrollY;
-      const onScroll = () => {
-        const nextY = window.scrollY;
-        if (Math.abs(nextY - previousY) > 2) direction = nextY >= previousY ? 1 : -1;
-        previousY = nextY;
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
+      const resetObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) visible.delete(entry.target);
+        }
+      }, { rootMargin: '72px 0px' });
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           const node = entry.target as HTMLElement;
-          if (!entry.isIntersecting) {
-            visible.delete(node);
-            continue;
-          }
-          if (visible.has(node)) continue;
+          if (!entry.isIntersecting || visible.has(node)) continue;
           visible.add(node);
           if (running.has(node)) continue;
           const media = node.dataset.motionKind === 'media';
-          const statement = node.matches('h1,h2,h3,[data-motion-statement]');
-          const delay = Number(node.dataset.motionDelay || 0);
-          const distance = (statement ? 4 : 3) * direction;
-          // Individual translate composes with existing rotations and crop transforms.
-          const frames: Keyframe[] = media
-            ? [{ filter: 'brightness(.96)' }, { filter: 'brightness(1)' }]
-            : [{ translate: `0 ${distance}px` }, { translate: '0 0' }];
-          const animation = node.animate(frames, { duration: media ? 1400 : statement ? 1300 : 1100, delay,
-            easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'none' });
+          const heading = node.matches('h1,h2,h3,h4');
+          const center = entry.boundingClientRect.left + entry.boundingClientRect.width / 2;
+          const distance = heading ? 78 : 40;
+          const side = innerWidth < 761 ? 0 : center < innerWidth / 3 ? -1 : center > innerWidth * 2 / 3 ? 1 : 0;
+          const frames = media
+            ? [{ clipPath: 'inset(0 0 18% 0)', opacity: .42 }, { clipPath: 'inset(0)', opacity: 1 }]
+            : [{ translate: side ? `${side * distance}px 0` : `0 ${distance}px`, opacity: .22 }, { translate: '0 0', opacity: 1 }];
+          const animation = node.animate(frames, { duration: heading || media ? 1520 : 1320,
+            delay: Number(node.dataset.motionDelay), easing: 'cubic-bezier(.2,.52,.22,1)', fill: 'backwards' });
           running.set(node, animation);
           animation.onfinish = () => running.delete(node);
-          const plays = Number(node.dataset.motionPlays || 0) + 1;
-          node.dataset.motionPlays = String(plays);
+          node.dataset.motionPlays = String(Number(node.dataset.motionPlays || 0) + 1);
         }
-      }, { threshold: 0, rootMargin: '100px 0px 100px 0px' });
+      }, { threshold: 0 });
       const register = () => {
-        const nodes = scope.querySelectorAll<HTMLElement>('main h1,main h2,main h3,main h4,main p,main small,main figcaption,main b,main dt,main dd,main button,main a,main img,main svg,main .tilt');
+        for (const node of marked) {
+          if (node.isConnected) continue;
+          observer.unobserve(node);
+          resetObserver.unobserve(node);
+          running.get(node)?.cancel();
+          running.delete(node);
+          visible.delete(node);
+          marked.delete(node);
+          seen.delete(node);
+        }
+        const text = 'h1,h2,h3,h4,p,small,figcaption,b,strong,dt,dd,button,a,li,span';
+        const nodes = scope.querySelectorAll<HTMLElement>(`main :is(${text},img,svg:has(image))`);
         let index = 0;
         for (const node of nodes) {
-          if (seen.has(node) || node.closest('.sidebar, [data-motion="off"], .sr-only')) continue;
-          // Animate the media frame, never an absolutely positioned crop within it.
-          if (node.matches('img') && node.closest('a,.tilt')) continue;
-          if (node.matches('.tilt') && node.closest('a')) continue;
-          if (node.matches('a') && !node.querySelector('img,svg') && !node.textContent?.trim()) continue;
-          if (node.matches('b') && node.closest('p,h1,h2,h3,h4')) continue;
-          if (node.matches('small,figcaption,p,button,a,dt,dd') && node.closest('h1,h2,h3,h4')) continue;
-          if (node.matches('svg') && (node.closest('a') || node.querySelector('mask'))) continue;
-          if (node.matches('a') && node.querySelector('h1,h2,h3,p')) continue;
+          if (seen.has(node) || node.closest('.sidebar,[data-motion="off"],.sr-only')) continue;
+          const media = node.matches('img,svg,.tilt,a:has([data-plate-surface])');
+          if (node.matches('img') && node.closest('.tilt,[data-plate-surface]')) continue;
+          if (!media && (!node.textContent?.trim() || node.querySelector('img,svg,li,h1,h2,h3,h4,p') ||
+            node.parentElement?.closest('p,h1,h2,h3,h4,figcaption,button,dt,dd,small') ||
+            node.matches('span,strong') && node.closest('a:not(:has(img))'))) continue;
           seen.add(node);
           marked.add(node);
-          node.dataset.motionKind = node.matches('img,svg,.tilt') || node.matches('a') && !!node.querySelector('img,svg') ? 'media' : 'type';
-          node.dataset.motionDelay = String((index++ % 4) * 45);
+          node.dataset.motionKind = media ? 'media' : 'type';
+          node.dataset.motionDelay = String(index++ % 3 * 90);
+          resetObserver.observe(node);
           observer.observe(node);
         }
       };
@@ -111,7 +112,7 @@ export default function SiteMotion() {
       mutations.observe(scope, { childList: true, subtree: true });
       document.documentElement.dataset.siteMotion = 'active';
       dispose = () => {
-        window.removeEventListener('scroll', onScroll);
+        resetObserver.disconnect();
         scope.removeEventListener('pointermove', moveTilt);
         scope.removeEventListener('pointerleave', resetTilt);
         resetTilt();

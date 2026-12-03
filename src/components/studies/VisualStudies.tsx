@@ -6,7 +6,7 @@ const works = { sin: 'The Third Sin', noise: 'Information Noise', mouth: 'Consum
 
 function Plate({ work, frame, detail }: { work: keyof typeof works; frame: string; detail: string }) {
   return <a className={s.plate + ' ' + frame} href={'/studies/' + work + '.png'} aria-label={'Open ' + works[work] + ' — ' + detail}>
-    <img loading="lazy" decoding="async" src={'/studies/' + work + '.webp'} width="1440" height="1920" alt={detail} />
+    <span data-plate-surface><img loading="lazy" decoding="async" src={'/studies/' + work + '.webp'} width="1440" height="1920" alt={detail} /></span>
   </a>;
 }
 
