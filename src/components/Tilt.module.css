@@ -1,0 +1,21 @@
+.surface {
+  display: block;
+  perspective: 650px;
+  touch-action: pan-y;
+}
+.surface > img, .surface > img:hover {
+  transform: perspective(650px) translateY(var(--lift, 0px)) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)) !important;
+  transform-origin: 50% 55%;
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1) !important;
+  backface-visibility: hidden;
+}
+.surface[data-active='true'] > img {
+  transition-duration: 120ms !important;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .surface > img, .surface > img:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}

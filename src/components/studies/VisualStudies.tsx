@@ -22,6 +22,13 @@ export default function VisualStudies() {
       <article className={s.intro}><h3>01 / {chapters.sin.title}</h3>
         <p><strong>{chapters.sin.thesis}</strong></p><p>{chapters.sin.body}</p></article>
     </div>
+    <div className={s.contactStrip}>
+      <p>THE OBJECT.<br/>THE IMPULSE.</p>
+      <img src="/studies/archive/cake.webp" alt="A face pressed into a cake, in monochrome" loading="lazy"/>
+      <img src="/studies/archive/memory.webp" alt="A distorted fragment of colour" loading="lazy"/>
+      <img src="/studies/archive/table.webp" alt="The table after the meal" loading="lazy"/>
+      <span>01.1 / Looking becomes reaching.</span>
+    </div>
     <div className={s.montage}>
       <Plate work="mouth" frame={s.lips} detail="Colour study of the upper lip" />
       <Plate work="sin" frame={s.inset} detail="Monochrome dental inset" />
@@ -42,6 +49,19 @@ export default function VisualStudies() {
       <p className={s.enough}>How much<br/>is enough?</p>
       <p className={s.enters}>Everything enters.</p>
       <p className={s.retention}>More input.<br/>Less retention.</p>
+      <figure className={s.interruption}><img src="/studies/archive/memory.webp" alt="Colour interruption inside the visual study" loading="lazy"/><figcaption>02.2 / Another image arrives.</figcaption></figure>
+    </div>
+    <div className={s.extendedMontage}>
+      <figure className={s.cakeStudy}><img src="/studies/archive/cake.webp" alt="The gesture of excess, photographed in monochrome" loading="lazy"/><figcaption>05 / The gesture. Pleasure leaves a trace.</figcaption></figure>
+      <p className={s.traceStatement}>PLEASURE<br/>LEAVES<br/>A TRACE.</p>
+      <Plate work="noise" frame={s.threadStudy} detail="Cyan paths continuing through the visual study"/>
+      <figure className={s.tableStudy}><img src="/studies/archive/table.webp" alt="Objects and remains on a table after a meal" loading="lazy"/><figcaption>05.1 / The remainder outlives the encounter.</figcaption></figure>
+      <p className={s.traceCopy}>A surface records what attention has already left behind. The next object is waiting.</p>
+      <figure className={s.bagsStudy}><img src="/studies/archive/bags.webp" alt="A domestic scene filled with shopping bags" loading="lazy"/><figcaption>06 / Acquired. Carried. Kept.</figcaption></figure>
+      <Plate work="sin" frame={s.eyeStudy} detail="Magenta eye as a fragment of remembered desire"/>
+      <p className={s.nextStatement}>ONE MORE.<br/>THEN<br/>ONE MORE.</p>
+      <figure className={s.fragmentStudy}><img src="/studies/archive/memory.webp" alt="A fragment retained without its context" loading="lazy"/><figcaption>06.1 / A fragment retained, a context lost.</figcaption></figure>
+      <p className={s.archiveNote}>The object stays.<br/>The pleasure moves on.</p>
     </div>
     <div className={s.closing}>
       <Plate work="mouth" frame={s.last} detail="Double exposure of the mouth held open by chrome" />

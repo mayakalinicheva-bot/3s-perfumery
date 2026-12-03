@@ -1,0 +1,8 @@
+.link {display:grid;place-items:center;width:100%;height:100%;color:inherit;text-decoration:none;position:relative;outline-offset:5px}
+.link > span {width:min(70%,124px)}
+:global(.products) .link > span {width:min(70%,124px)}
+.link img {width:100%!important}
+.label {position:absolute;top:calc(50% + 53px);font-size:9px;letter-spacing:.08em;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}
+.link:hover .label,.link:focus-visible .label {opacity:1;transform:translateY(0)}
+@media(max-width:760px){.label{top:calc(50% + 30px);font-size:8px}}
+@media(prefers-reduced-motion:reduce){.label{transition:none;transform:none}}
