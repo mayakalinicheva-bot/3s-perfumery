@@ -29,31 +29,29 @@ export default function SiteMotion() {
           const node = entry.target as HTMLElement;
           if (!entry.isIntersecting) {
             visible.delete(node);
-            running.get(node)?.cancel();
-            running.delete(node);
             continue;
           }
           if (visible.has(node)) continue;
           visible.add(node);
-          running.get(node)?.cancel();
+          if (running.has(node)) continue;
           const media = node.dataset.motionKind === 'media';
           const statement = node.matches('h1,h2,h3,[data-motion-statement]');
           const delay = Number(node.dataset.motionDelay || 0);
-          const distance = (media ? 30 : statement ? 26 : 14) * direction;
+          const distance = (media ? 10 : statement ? 12 : 7) * direction;
           // Individual translate composes with existing rotations and crop transforms.
           const frames: Keyframe[] = media
-            ? [{ opacity: .35, clipPath: 'inset(0 0 12% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0% 0)' }]
+            ? [{ opacity: .8, clipPath: 'inset(0 0 3% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0% 0)' }]
             : statement
-              ? [{ opacity: .25, translate: `0 ${distance}px`, clipPath: 'inset(0 0 12% 0)' }, { opacity: 1, translate: '0 0', clipPath: 'inset(0 0 0% 0)' }]
-              : [{ opacity: .2, translate: `0 ${distance}px` }, { opacity: 1, translate: '0 0' }];
-          const animation = node.animate(frames, { duration: media ? 950 : statement ? 850 : 680, delay,
-            easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none' });
+              ? [{ opacity: .8, translate: `0 ${distance}px` }, { opacity: 1, translate: '0 0', clipPath: 'inset(0 0 0% 0)' }]
+              : [{ opacity: .8, translate: `0 ${distance}px` }, { opacity: 1, translate: '0 0' }];
+          const animation = node.animate(frames, { duration: media ? 1400 : statement ? 1300 : 1100, delay,
+            easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'none' });
           running.set(node, animation);
           animation.onfinish = () => running.delete(node);
           const plays = Number(node.dataset.motionPlays || 0) + 1;
           node.dataset.motionPlays = String(plays);
         }
-      }, { threshold: 0, rootMargin: '0px 0px -16px 0px' });
+      }, { threshold: 0, rootMargin: '100px 0px 100px 0px' });
       const register = () => {
         const nodes = scope.querySelectorAll<HTMLElement>('main h1,main h2,main h3,main h4,main p,main small,main figcaption,main b,main dt,main dd,main button,main a,main img,main svg,main .tilt');
         let index = 0;

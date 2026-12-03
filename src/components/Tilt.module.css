@@ -10,7 +10,7 @@
   backface-visibility: hidden;
 }
 .surface[data-active='true'] > img {
-  transition-duration: 120ms !important;
+  transition-duration: 220ms !important;
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
