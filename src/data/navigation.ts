@@ -7,7 +7,7 @@ type Section =
 
 export const navigation: Section[] = [
   { id: 'doctrine', title: 'The Doctrine', action: 'navigation', items: [
-    { title: 'The Third Sin' }, { title: 'The Consumption Cycle' }, { title: 'Suffocation' },
+    { title: 'The Third Sin', href: '#doctrine-third-sin' }, { title: 'The Consumption Cycle', href: '#doctrine-consumption-cycle' }, { title: 'Suffocation', href: '#doctrine-suffocation' },
   ] },
   { id: 'excess', title: 'The Excess', action: 'navigation', items: [
     { title: 'Visual Studies', href: '#visual-studies' }, { title: 'Consumption Archive' }, { title: 'Experiments' },

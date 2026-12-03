@@ -8,15 +8,16 @@ type Props = { selected: ScentFilter; onSelect: (filter: ScentFilter) => void };
 
 export default function FilterSidebar({ selected, onSelect }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [inStudies, setInStudies] = useState(false);
+  const [active, setActive] = useState('objects-of-desire');
   useEffect(() => {
-    const studies = document.getElementById('visual-studies');
-    if (!studies) return;
-    const observer = new IntersectionObserver(([entry]) => setInStudies(entry.isIntersecting), {
-      rootMargin: '0px 0px -50% 0px',
-    });
-    observer.observe(studies);
-    return () => observer.disconnect();
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('.catalog, #visual-studies, [id^="doctrine-"]'));
+    function update() {
+      const current = targets.filter(node => node.getBoundingClientRect().top <= innerHeight * .35).pop();
+      setActive(current?.id ?? 'objects-of-desire');
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
   return <aside><nav className="sidebar" aria-label="3S navigation">
@@ -32,10 +33,10 @@ export default function FilterSidebar({ selected, onSelect }: Props) {
             onClick={() => {
               onSelect(filter);
               setMenuOpen(false);
-              if (inStudies) window.location.hash = 'objects-of-desire';
+              if (active !== 'objects-of-desire') window.location.hash = 'objects-of-desire';
             }}>{title}</button>)
         : section.items.map(({ title, href }) => href
-          ? <a key={title} href={href} onClick={() => setMenuOpen(false)} aria-current={inStudies && href === '#visual-studies' ? 'location' : undefined}>{title}</a>
+          ? <a key={title} href={href} onClick={() => setMenuOpen(false)} aria-current={href === '#' + active ? 'location' : undefined}>{title}</a>
           : <button key={title} disabled>{title}</button>)}
     </FilterAccordion>)}
     </div>

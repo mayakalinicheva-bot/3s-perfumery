@@ -1,3 +1,4 @@
+import { Archive, Doctrine } from './Expansion';
 import { chapters } from '../../data/studies.en';
 import s from './VisualStudies.module.css';
 
@@ -10,7 +11,7 @@ function Plate({ work, frame, detail }: { work: keyof typeof works; frame: strin
 }
 
 export default function VisualStudies() {
-  return <section id="visual-studies" aria-labelledby="studies-title" className={s.canvas}>
+  return <><section id="visual-studies" aria-labelledby="studies-title" className={s.canvas}>
     <div className={s.opening}>
       <div className={s.mast}><h2 id="studies-title">Visual Studies</h2></div>
       <p className={s.runner}>Suffocation. One more object to consume.</p>
@@ -46,9 +47,10 @@ export default function VisualStudies() {
       <Plate work="mouth" frame={s.last} detail="Double exposure of the mouth held open by chrome" />
       <article className={s.noise}><h3>04 / {chapters.noise.title}</h3><p>{chapters.noise.body}</p></article>
       <article className={s.object}><h3>05 / {chapters.objects.title}</h3><p>{chapters.objects.thesis}</p><p>{chapters.objects.body}</p>
-        <a className={s.back} href="#objects-of-desire">View fragrances →</a></article>
+        </article>
       <Plate work="noise" frame={s.glyph} detail="Coloured coil from the white composition" />
       <Plate work="noise" frame={s.letter} detail="Lower curve of the cyan letter S" />
     </div>
-  </section>;
+    <Archive />
+  </section><Doctrine /></>;
 }

@@ -140,3 +140,19 @@
 @container (min-width: 741px) and (max-width: 1570px) {
   .colour { grid-area: y30 / x309 / y112 / x403; text-align: left; justify-self: start; }
 }
+.last {width:97.5%;align-self:center;height:97.5%}
+@container(min-width:741px){
+  .mast {margin:0;grid-area:y126 / x0 / y369 / x69;justify-self:end}
+  .mast h2 {font-size:3.2cqw}
+  .runner {grid-area:y67 / x165 / y121 / x366;margin:0;padding:0}
+  .poster {margin-right:2.2cqw}
+  .intro {margin-left:0;align-self:end;grid-area:y425 / x69 / y622 / x195;width:14cqw}
+}
+@container(min-width:741px){
+  .mast {grid-column:x0 / x404;justify-self:start;margin-left:184px}
+  .poster {margin-left:max(0px,calc(184px + 4cqw - 20.45cqw))}
+  .runner {margin-left:max(0px,calc(184px - 20.45cqw))}
+  .intro {grid-column:x0 / x366;justify-self:start;margin-left:184px;width:min(14cqw,calc(45cqw - 184px))}
+  .eye {margin-left:max(0px,calc(184px + 14cqw - 24.16cqw))}
+  .montage {margin-left:max(0px,calc(184px - 3cqw))}
+}

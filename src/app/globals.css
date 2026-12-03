@@ -83,3 +83,8 @@ button:focus-visible, select:focus-visible { outline: 1px solid currentColor; ou
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
 
 .options a[aria-current="location"] { font-weight: 500; color: var(--color-text); }
+.portrait { object-position: right center; }
+@media(min-width:761px){
+  .sidebar {width:174px;padding:12px 14px;inset:calc(var(--page-inset) + 4px) auto auto calc(var(--page-inset) + 4px)}
+  .products {padding-inline:clamp(0px,calc(314px - 13vw),190px)}
+}
