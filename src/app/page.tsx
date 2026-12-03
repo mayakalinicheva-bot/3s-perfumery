@@ -5,7 +5,6 @@ import FilterSidebar from '../components/FilterSidebar';
 import CatalogPortrait from '../components/CatalogPortrait';
 import VisualStudies from '../components/studies/VisualStudies';
 import ProductGrid from '../components/ProductGrid';
-import SiteMotion from '../components/SiteMotion';
 import { selectProducts } from '../data/products';
 
 import type { ScentFilter } from '../data/navigation';
@@ -13,7 +12,6 @@ import type { ScentFilter } from '../data/navigation';
 export default function Home() {
   const [filter, setFilter] = useState<ScentFilter>('all');
   return <main id="top" className="page">
-    <SiteMotion />
     <FilterSidebar selected={filter} onSelect={setFilter} />
     <Doctrine />
     <section aria-label="The Excess"><VisualStudies /><Archive /><Experiments /></section>

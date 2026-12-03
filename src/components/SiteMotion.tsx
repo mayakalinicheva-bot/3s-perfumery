@@ -12,6 +12,42 @@ export default function SiteMotion() {
       dispose();
       if (preference.matches) return;
       const scope = document.body;
+      const tiltPreference = matchMedia('(hover: hover) and (pointer: fine)');
+      let tilted: HTMLElement | SVGElement | null = null;
+      let companions: SVGElement[] = [];
+      let tiltFrame = 0;
+      const resetTilt = () => {
+        cancelAnimationFrame(tiltFrame);
+        tilted?.style.removeProperty('rotate');
+        companions.forEach(node => node.style.removeProperty('rotate'));
+        companions = [];
+        tilted = null;
+      };
+      const moveTilt = (event: PointerEvent) => {
+        if (event.pointerType !== 'mouse' || !tiltPreference.matches) return;
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target || target.closest('.tilt')) { resetTilt(); return; }
+        const catalog = target.closest('.catalog');
+        const image = (target.closest('img, svg:has(image)') || (catalog && !target.closest('a,button') ? catalog.querySelector('.portrait') : null)) as HTMLElement | SVGElement | null;
+        if (!image) { resetTilt(); return; }
+        const pair = image.closest('[data-tilt-pair]');
+        const frame = pair || (image.classList.contains('portrait') ? catalog : image.closest('a, figure')) || image;
+        const box = frame.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        if (tilted !== image) resetTilt();
+        tilted = image;
+        if (pair) companions = Array.from(pair.querySelectorAll<SVGElement>('svg:has(image)')).filter(node => node !== image);
+        const x = Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1));
+        cancelAnimationFrame(tiltFrame);
+        tiltFrame = requestAnimationFrame(() => {
+          const rotation = `${-y} ${x} 0 ${Math.hypot(x, y) * 4}deg`;
+          image.style.setProperty('rotate', rotation);
+          companions.forEach(node => node.style.setProperty('rotate', rotation));
+        });
+      };
+      scope.addEventListener('pointermove', moveTilt);
+      scope.addEventListener('pointerleave', resetTilt);
       const running = new Map<Element, Animation>();
       const seen = new WeakSet<Element>();
       const visible = new Set<Element>();
@@ -37,13 +73,11 @@ export default function SiteMotion() {
           const media = node.dataset.motionKind === 'media';
           const statement = node.matches('h1,h2,h3,[data-motion-statement]');
           const delay = Number(node.dataset.motionDelay || 0);
-          const distance = (media ? 10 : statement ? 12 : 7) * direction;
+          const distance = (statement ? 4 : 3) * direction;
           // Individual translate composes with existing rotations and crop transforms.
           const frames: Keyframe[] = media
-            ? [{ opacity: .8, clipPath: 'inset(0 0 3% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0% 0)' }]
-            : statement
-              ? [{ opacity: .8, translate: `0 ${distance}px` }, { opacity: 1, translate: '0 0', clipPath: 'inset(0 0 0% 0)' }]
-              : [{ opacity: .8, translate: `0 ${distance}px` }, { opacity: 1, translate: '0 0' }];
+            ? [{ filter: 'brightness(.96)' }, { filter: 'brightness(1)' }]
+            : [{ translate: `0 ${distance}px` }, { translate: '0 0' }];
           const animation = node.animate(frames, { duration: media ? 1400 : statement ? 1300 : 1100, delay,
             easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'none' });
           running.set(node, animation);
@@ -78,6 +112,9 @@ export default function SiteMotion() {
       document.documentElement.dataset.siteMotion = 'active';
       dispose = () => {
         window.removeEventListener('scroll', onScroll);
+        scope.removeEventListener('pointermove', moveTilt);
+        scope.removeEventListener('pointerleave', resetTilt);
+        resetTilt();
         observer.disconnect();
         mutations.disconnect();
         running.forEach(animation => animation.cancel());

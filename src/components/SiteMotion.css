@@ -10,3 +10,14 @@
 @media (prefers-reduced-motion: reduce) {
   [data-motion-kind] { animation: none !important; }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main img:not(.tilt img), main svg:has(image) {
+    transition: rotate 360ms cubic-bezier(.2,.7,.2,1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt-pair] figure:first-child svg { transform-origin: right center; }
+  [data-tilt-pair] figure:last-child svg { transform-origin: left center; }
+}
